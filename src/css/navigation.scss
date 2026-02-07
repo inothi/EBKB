@@ -1,0 +1,205 @@
+@import "variables.scss";
+@import "animations.scss";
+
+header {
+    .logo {
+        box-sizing: border-box;
+        max-width: 100%;
+        width: 15vw;
+        min-width: 60px;
+        height: 56px;
+        background-repeat: no-repeat;
+        background-size: auto;
+        @media screen and (prefers-color-scheme: dark) {
+            background-image: var(--logo-dark);
+            @media screen and (max-width: 576px) {
+                background-image: var(--logo-dark-sm);
+            }
+        }
+        @media screen and (prefers-color-scheme: light) {
+            background-image: var(--logo-light);
+            @media screen and (max-width: 576px) {
+                background-image: var(--logo-light-sm);
+            }
+        }
+    }
+
+    nav {
+        box-sizing: border-box;
+        width: auto;
+        height: 100%;
+
+        .nav-menu {
+            display: flex;
+            flex-direction: row;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+            @media screen and (max-width: 576px) {
+                gap: 10px;
+            }
+
+            .nav-button {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 10px;
+                padding: 10px;
+                @media screen and (max-width: 576px) {
+                    padding: 10px 0px;
+                }
+
+                .nav-button-link {
+                    text-decoration: none;
+                    color: var(--fg1);
+                    transition: all .15s ease-in-out;
+
+                    &:hover {
+                        color: var(--nav-link-color);
+                        transition: all .15s ease-in-out;
+                    }
+
+                    span {
+                        display: flex;
+                        text-align: center;
+                        align-items: center;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.hide-submenu {
+    animation-name: hideSubmenu;
+    animation-duration: 200ms;
+    opacity: 0;
+    top: -500px;
+}
+
+.show-submenu {
+    animation-name: showSubmenu;
+    animation-duration: 200ms;
+    opacity: 1;
+    top: 105px;
+}
+
+.nav-submenu {
+    @include nav-menu-blur-opacity;
+    display: flex;
+    position: fixed;
+    width: 1100px;
+    height: auto;
+    border: 8px solid var(--dark-gray);
+    padding: 10px;
+    gap: 10px;
+    z-index: 2;
+
+    .nav-submenu-section {
+        @include nav-menu-blur-opacity;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        width: calc(100% / 3);
+        height: 100%;
+        gap: 10px;
+
+        .nav-submenu-section-header {
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+            background-color: var(--fg1);
+            border-radius: 5px;
+            color: var(--bg2);
+            box-shadow: 1px 1px 8px var(--bg2);
+        }
+
+        .nav-submenu-section-1-img,
+        .nav-submenu-section-2-img,
+        .nav-submenu-section-3-img {
+            height: 158px;
+            width: 158px;
+            background-repeat: no-repeat;
+            margin: 15px auto;
+        }
+
+        .nav-submenu-section-1-img {
+            @media screen and (prefers-color-scheme: light) {
+                background-image: url("/src/assets/img/audits-light.png");
+            }
+            @media screen and (prefers-color-scheme: dark) {
+                background-image: url("/src/assets/img/audits-dark.png");
+            }
+        }
+
+        .nav-submenu-section-2-img {
+            @media screen and (prefers-color-scheme: light) {
+                background-image: url("/src/assets/img/projects-light.png");
+            }
+            @media screen and (prefers-color-scheme: dark) {
+                background-image: url("/src/assets/img/projects-dark.png");
+            }
+        }
+
+        .nav-submenu-section-3-img {
+            @media screen and (prefers-color-scheme: light) {
+                background-image: url("/src/assets/img/inspections-light.png");
+            }
+            @media screen and (prefers-color-scheme: dark) {
+                background-image: url("/src/assets/img/inspections-dark.png");
+            }
+        }
+
+        .nav-submenu-subsection-links {
+            text-decoration: none;
+            color: var(--bg2);
+
+            .nav-submenu-subsection-title {
+                font-size: .8rem;
+                display: flex;
+                justify-content: space-between;
+                padding: 10px;
+                background-color: var(--fg1);
+                border-radius: 5px;
+                transition: all .15s ease-in-out;
+                z-index: 0;
+                position: relative;
+
+                &::after {
+                    content: '';
+                    @media screen and (prefers-color-scheme: light) {
+                        background: var(--light-btn-gradient);
+                    }
+                    @media screen and (prefers-color-scheme: dark) {
+                        background: var(--dark-btn-gradient);
+                    }
+                    height: 100%;
+                    width: 0px;
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    z-index: -1;
+                    transition: .1s ease-in-out;
+                    border-radius: 4px;
+                }
+
+                &:hover::after {
+                    width: 100%;
+                }
+
+                &:hover {
+                    color: var(--nav-sublink-color);
+                }
+            }
+
+            .nav-submenu-subsection-btn-arrow {
+                font-size: .9rem;
+                display: flex;
+                align-items: center;
+                color: var(--fg1);
+            }
+        }
+    }
+}

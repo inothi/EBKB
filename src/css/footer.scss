@@ -1,0 +1,58 @@
+@import "variables.scss";
+
+.footer-section-1 {
+    padding: 20px;
+    width: 100%;
+    max-height: 10vh;
+    min-height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    border-bottom: 1px solid var(--bg2);
+
+    .footer-logo {
+        display: flex;
+        @media screen and (prefers-color-scheme: dark) {
+            background-image: url("/src/assets/img/logo-dark.png");
+        }
+        @media screen and (prefers-color-scheme: light) {
+            background-image: url("/src/assets/img/logo-light.png");
+        }
+        background-repeat: no-repeat;
+        width: 163px;
+        height: 56px;
+    }
+}
+
+.footer-section-2 {
+    width: 100%;
+    max-height: 10vh;
+    min-height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    border-bottom: 1px solid var(--bg2);
+}
+
+.footer-section-3 {
+    width: 100%;
+    max-height: 10vh;
+    min-height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    border-bottom: 1px solid var(--bg2);
+}
+
+.footer-section-4 {
+    width: 100%;
+    max-height: 10vh;
+    min-height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+}

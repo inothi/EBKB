@@ -1,0 +1,55 @@
+:root {
+    // ----- light/dark theme settings -----
+    color-scheme: light dark;
+    --dark-base-color-1: #222831;
+    --dark-base-color-2: #393e46;
+    --dark-base-color-3: #948979; //#00adb5
+    --dark-base-color-4: #dfd0b8;
+    --light-base-color-1: #f9f7f7;
+    --light-base-color-2: #dbe2ef;
+    --light-base-color-3: #3f72af;
+    --light-base-color-4: #112d4e;
+    --fg1: light-dark(var(--light-base-color-4), var(--dark-base-color-4));
+    --fg2: light-dark(var(--light-base-color-3), var(--dark-base-color-3));
+    --bg1: light-dark(var(--light-base-color-2), var(--dark-base-color-2));
+    --bg2: light-dark(var(--light-base-color-1), var(--dark-base-color-1));
+    --body-bg: light-dark(var(--light-base-color-1), var(--dark-base-color-1));
+    color: var(--fg1);
+    background: var(--bg);
+
+    // ----- light/dark theme logo settings -----
+    --logo-light: url("/src/assets/img/logo-light.png");
+    --logo-dark: url("/src/assets/img/logo-dark.png");
+    --logo-light-sm: url("/src/assets/img/logo-light-sm.png");
+    --logo-dark-sm: url("/src/assets/img/logo-dark-sm.png");
+
+    // ----- nav links colours -----
+    --light-link: var(--light-base-color-3);
+    --dark-link: var(--dark-base-color-3);
+    --nav-link-color: light-dark(var(--light-link), var(--dark-link));
+    --light-sublink-bg: var(--light-base-color-2);
+    --dark-sublink-bg: var(--dark-base-color-2);
+    --nav-sublink-bg-color: light-dark(var(--light-sublink-bg), var(--dark-sublink-bg));
+    --nav-sublink-color: light-dark(var(--light-base-color-4), var(--dark-base-color-4));
+
+    // ----- nav submenu buttons colours -----
+    --light-btn-gradient: linear-gradient(to right, var(--light-base-color-2), var(--light-base-color-1));
+    --dark-btn-gradient: linear-gradient(to right, var(--dark-base-color-2), var(--dark-base-color-1));
+    
+    // ----- header background opacity -----
+    --header-light: rgba(219, 226, 239, .7);
+    --header-dark: rgba(57, 62, 70, .7);
+}
+
+@mixin nav-menu-blur-opacity {
+    @media screen and (prefers-color-scheme: dark) {
+        background-color: var(--header-dark);
+    }
+    @media screen and (prefers-color-scheme: light) {
+        background-color: var(--header-light);
+    }
+    backdrop-filter: blur(10px);
+    --webkit-backdrop-filter: blur(10px);
+    box-sizing: border-box;
+    border-radius: 15px;
+}
