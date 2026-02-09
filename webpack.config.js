@@ -26,37 +26,37 @@ module.exports = {
         rules: [
             {
             test: /\.scss$/,
-            use: [
-                // "style-loader", <--- nie potrzebne bo daliśmy plugin MiniCssExtractPlugin
-                MiniCssExtractPlugin.loader,
-                "css-loader",
-                "sass-loader",
-                {
-                    loader: "postcss-loader",
-                    options: {
-                        postcssOptions: {
-                            plugins: [
-                                ["autoprefixer"]
-                            ]
+                use: [
+                    // "style-loader", <--- nie potrzebne bo daliśmy plugin MiniCssExtractPlugin
+                    MiniCssExtractPlugin.loader,
+                    "css-loader",
+                    "sass-loader",
+                    {
+                        loader: "postcss-loader",
+                        options: {
+                            postcssOptions: {
+                                plugins: [
+                                    ["autoprefixer"]
+                                ]
+                            }
                         }
                     }
+                ]
+            },
+            {
+                test: /\.js$/,
+                exclude: /node_modules/,
+                use: {
+                    loader: 'babel-loader',
+                    options: {
+                        presets: ['@babel/preset-env']
+                    }
                 }
-            ]
-        },
-        {
-            test: /\.js$/,
-            exclude: /node_modules/,
-            use: {
-                loader: 'babel-loader',
-                options: {
-                    presets: ['@babel/preset-env']
-                }
+            },
+            {
+                test: /\.(png|svg|jpg|gif)$/,
+                type: 'asset/resource'
             }
-        },
-        {
-            test: /\.(png|svg|jpg|gif)$/,
-            type: 'asset/resource'
-        }
         ]
     },
     watch: true,

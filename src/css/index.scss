@@ -38,8 +38,6 @@ html {
 
 body {
     background: var(--body-bg);
-    width: 4000px;
-    height: 8000px;
 }
 
 main {
@@ -71,6 +69,12 @@ main {
             background-size: cover;
         }
     }
+
+    .page-content-simulation {
+        display: flex;
+        height: 6000px;
+        width: 100vw;
+    }
 }
 
 header {
@@ -99,15 +103,26 @@ header {
     z-index: 2;
 }
 
+section {
+    .self-promotion {
+        width: 1200px;
+        height: 100vh;
+        display: flex;
+
+        background-color: red;
+    }
+
+}
+
 footer {
+    box-sizing: border-box;
     width: 100vw;
     height: auto;
     display: flex;
     align-items: center;
     flex-direction: column;
+    background-color: var(--bg3);
+    box-shadow: 0 -2px 8px var(--fg2);
     position: absolute;
-    left: 0;
-    bottom: 0;
-    background-color: yellow;
-    opacity: .3;
+    opacity: .7;
 }

@@ -1,10 +1,12 @@
 :root {
     // ----- light/dark theme settings -----
     color-scheme: light dark;
+    --dark-base-color-0: #0c0c0c;
     --dark-base-color-1: #222831;
     --dark-base-color-2: #393e46;
     --dark-base-color-3: #948979; //#00adb5
     --dark-base-color-4: #dfd0b8;
+    --light-base-color-0: #fcfcfc;
     --light-base-color-1: #f9f7f7;
     --light-base-color-2: #dbe2ef;
     --light-base-color-3: #3f72af;
@@ -13,9 +15,10 @@
     --fg2: light-dark(var(--light-base-color-3), var(--dark-base-color-3));
     --bg1: light-dark(var(--light-base-color-2), var(--dark-base-color-2));
     --bg2: light-dark(var(--light-base-color-1), var(--dark-base-color-1));
+    --bg3: light-dark(var(--light-base-color-0), var(--dark-base-color-0));
     --body-bg: light-dark(var(--light-base-color-1), var(--dark-base-color-1));
     color: var(--fg1);
-    background: var(--bg);
+    background: var(--bg3);
 
     // ----- light/dark theme logo settings -----
     --logo-light: url("/src/assets/img/logo-light.png");
